@@ -1,0 +1,62 @@
+#Expirement 8
+def display_list(items):
+    print("List contents:",items)
+    
+def display_tuple(items):
+    print("Tuple contents:",items)
+    
+def display_dictionary(items):
+    print("Dictionary contents:",items)
+    
+#A.list operations
+n=int(input("How many integers?"))
+numbers=[int(input(f"Enter element{i+1}:"))for i in range(n)]
+
+value=int(input("Enter the value to insert:"))
+position=int(input("Enter the position co-based:"))
+
+if 0<=position<=len(numbers):
+    numbers.insert(position,value)
+else:
+    print("Invalid Position")
+    
+value=int(input("Enter value to delete:,  "))
+if value in numbers:
+    numbers.remove(value)
+else:
+    print("Elements not found")
+    
+numbers.sort()
+print("Sorted list:",numbers)
+numbers.reverse()
+print("Reversed list:",numbers)
+
+#B.Tuple Operations
+names=tuple(input("Enter students name seperated by space:").split())
+print("Tuple:", names)
+search_name=input("Enter name to count:")
+print("Count",names.count(search_name))
+index_name=input("Enter name to find index:")
+if index_name in names:
+    print("Index:",names.index(index_name))
+else:
+    print("Name not found")
+    
+#Dictionary operations
+students={"Bhagiratha":"MT26IS678","Pavan":"MT26IS566"}
+new_usn=input("Enter new usn:")
+new_student_name=input("Enter new student name:")
+students[new_usn]=new_student_name
+update_usn=input("Enter USN to update:")
+if update_usn in students:
+    students[update_usn]=input("Enter updated name:")
+else:
+    print("USN IS NOT FOUND")
+    
+print("Keys:",list(students.keys()))
+print("Values:",list(students.values()))
+
+#D.Pass collections to function
+display_list(numbers)
+display_tuple(names)
+display_dictionary(students)
